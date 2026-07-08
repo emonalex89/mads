@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetag Manual Panel</title>
+    
+    <!-- 🚀 মনিত্যাগ অফিশিয়াল টেলিগ্রাম মিনি অ্যাপ SDK -->
+    <script src='//libtl.com/sdk.js' data-zone='11246000' data-sdk='show_11246000'></script>
+
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #0f172a; 
+            color: #ffffff; 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+        }
+        .click-container { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            width: 100vw; 
+            cursor: pointer;
+            user-select: none;
+        }
+        .ad-btn { 
+            background: linear-gradient(135deg, #10b981, #059669); 
+            color: white; 
+            border: none; 
+            padding: 20px 40px; 
+            font-size: 20px; 
+            font-weight: bold; 
+            border-radius: 50px; 
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+        h2 { margin-top: 25px; font-size: 22px; color: #10b981; }
+        p { color: #94a3b8; font-size: 15px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="click-container" id="screen-click-zone">
+    <button class="ad-btn">START MONETAG AD</button>
+    <h2>বিজ্ঞাপন দেখতে এখানে ক্লিক করুন</h2>
+    <p>বিজ্ঞপ্তি ওপেন হওয়ার পর ম্যানুয়ালি ক্রস (X) চিহ্নে কেটে দেবেন।</p>
+</div>
+
+<script type="text/javascript">
+// টেলিগ্রাম অবজেক্ট ফিক্স (ব্রাউজার এরর বাইপাস করার জন্য)
+window.Telegram = window.Telegram || {};
+window.Telegram.WebApp = window.Telegram.WebApp || {
+    expand: function() { console.log('Expanded'); },
+    close: function() { console.log('Closed'); }
+};
+
+function loadMonetagAd() {
+    console.log("Triggering Monetag SDK...");
+
+    if (typeof show_11246000 === 'function') {
+        
+        // 🎯 এখানে আমরা কোনো অটো-ক্লোজ বা ব্যাক ফাংশন রাখিনি
+        // এর ফলে মনিত্যাগ ফ্রিলী তার অফার পেজ বা ইন্টারস্টিশিয়াল পপআপ শো করতে পারবে, পেজ নিজে থেকে বন্ধ হবে না।
+        
+        show_11246000('pop').then(() => {
+            console.log("Popup successfully triggered.");
+        }).catch((err) => {
+            console.log("Trying alternative format...");
+            try {
+                show_11246000({
+                    type: 'inApp',
+                    inAppSettings: { frequency: 1, capping: 0.1, interval: 30, timeout: 0, everyPage: false }
+                });
+            } catch(e) {
+                show_11246000();
+            }
+        });
+
+    } else {
+        alert("SDK এখনও লোড হয়নি, দয়া করে প্রক্সি চেক করুন অথবা ২ সেকেন্ড পর আবার ক্লিক করুন।");
+    }
+}
+
+// স্ক্রিন ক্লিকে বিজ্ঞাপন রান
+document.getElementById('screen-click-zone').addEventListener('click', function(e) {
+    e.preventDefault();
+    loadMonetagAd();
+});
+</script>
+
+</body>
+</html>
